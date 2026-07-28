@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Send Email</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Bootstrap Icons (needed for the send icon) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet"/>
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #f0f4ff 0%, #e6f7ff 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      border: none;
+      border-radius: 1rem;
+    }
+    .card-body {
+      padding: 2rem;
+    }
+    .form-label {
+      font-weight: 600;
+    }
+    .btn-primary {
+      background: #0d6efd;
+      border-radius: 30px;
+      padding: 0.6rem 2rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: background 0.3s;
+    }
+    .btn-primary:hover {
+      background: #0b5ed7;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6 col-md-8">
+        <div class="card shadow-lg">
+          <div class="card-body">
+            <h2 class="text-center mb-4 text-primary fw-bold">Send Email with Attachment</h2>
+
+            <!-- Success & Error Messages from Controller -->
+            <div th:if="${success}" class="alert alert-success text-center" th:text="${success}"></div>
+            <div th:if="${error}" class="alert alert-danger text-center" th:text="${error}"></div>
+
+            <form th:action="@{/send}" method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+              <div class="mb-3">
+                <label class="form-label">From (optional)</label>
+                <input type="email" name="from" class="form-control" placeholder="leave empty to use configured sender">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">To (comma or newline separated) <span class="text-danger">*</span></label>
+                <input required type="text" name="to" class="form-control" placeholder="recipient@example.com">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Subject</label>
+                <input type="text" name="subject" class="form-control" placeholder="Subject line">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Message</label>
+                <textarea name="message" class="form-control" rows="7" placeholder="Type your message here...">Dear Hiring Team,
+</textarea>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label">Attachment (optional)</label>
+                <input type="file" name="file" class="form-control">
+              </div>
+
+              <div class="d-grid">
+                <button type="submit" class="btn btn-primary btn-lg shadow-sm">
+                  <i class="bi bi-send-fill me-2"></i>SEND MAIL
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
